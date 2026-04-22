@@ -4,11 +4,6 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>ADHD Pomodoro Timer</title>
-
-<!--PWA / Install support-->
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#185fa5">
-
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -291,43 +286,9 @@ function setDuration(min) {
   if (!running) { timeLeft = totalTime = min * 60; updateDisplay(); }
 }
 
-/*function startTimer() {
-  requestNotifications();
+function startTimer() {
   running = true;
   document.getElementById('start-btn').textContent = 'Pause';
-
-  interval = setInterval(() => {
-    timeLeft--;
-    updateDisplay();
-
-    if (timeLeft <= 0) {
-      clearInterval(interval);
-      running = false;
-
-      if (mode === 'focus') pomodoroCount++;
-
-      notify(
-        mode === 'focus' ? 'Focus session complete ✅' : 'Break over ⏰',
-        mode === 'focus'
-          ? 'Time for a break. You earned it.'
-          : 'Ready to gently refocus?'
-      );
-
-      updateDots();
-
-      const next =
-        mode === 'focus'
-          ? (pomodoroCount % 4 === 0 ? 'long' : 'short')
-          : 'focus';
-
-      setTimeout(() => setMode(next), 800);
-    }
-  }, 1000);
-}*/
-
-function startTimer() {
- running = true;
- document.getElementById('start-btn').textContent = 'Pause';
   interval = setInterval(() => {
     timeLeft--;
     updateDisplay();
