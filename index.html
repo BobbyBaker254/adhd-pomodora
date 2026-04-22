@@ -291,7 +291,7 @@ function setDuration(min) {
   if (!running) { timeLeft = totalTime = min * 60; updateDisplay(); }
 }
 
-function startTimer() {
+/*function startTimer() {
   requestNotifications();
   running = true;
   document.getElementById('start-btn').textContent = 'Pause';
@@ -323,11 +323,11 @@ function startTimer() {
       setTimeout(() => setMode(next), 800);
     }
   }, 1000);
-}
+}*/
 
-/*function startTimer() {
-  running = true;
-document.getElementById('start-btn').textContent = 'Pause';
+function startTimer() {
+ running = true;
+ document.getElementById('start-btn').textContent = 'Pause';
   interval = setInterval(() => {
     timeLeft--;
     updateDisplay();
@@ -340,7 +340,7 @@ document.getElementById('start-btn').textContent = 'Pause';
       setTimeout(() => setMode(next), 800);
     }
   }, 1000);
-}*/
+}
 
 function stopTimer() {
   clearInterval(interval);
